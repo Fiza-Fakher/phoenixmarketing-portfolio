@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --color-brand: #F47C20;
+  --color-brand-hover: #EA6F12;
+  --color-bg: #FFFFFF;
+  --color-surface: #F6F7F9;
+  --color-cream: #FBF6EF;
+  --color-line: #EEF0F3;
+  --color-text: #0B0B0F;
+  --color-text-muted: #6B7280;
+  --color-dark-bg: #0B0B0F;
+  --color-dark-surface: #111218;
+
+  --color-accent-orange: #F26A1B;
+  --color-accent-red: #E84B2A;
+  --color-accent-gold: #F6B21A;
+
+  --font-dm: 'DM Sans', sans-serif;
+}
+
+body {
+  font-family: var(--font-dm);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+strong, b,
+.font-bold,
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-dm);
+  font-weight: 700;
+}
+
+@theme {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  --color-brand: var(--color-brand);
+  --color-brand-hover: var(--color-brand-hover);
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-cream: var(--color-cream);
+  --color-line: var(--color-line);
+  --color-text: var(--color-text);
+  --color-text-muted: var(--color-text-muted);
+  --color-dark-bg: var(--color-dark-bg);
+  --color-dark-surface: var(--color-dark-surface);
+  --color-accent-orange: var(--color-accent-orange);
+  --color-accent-red: var(--color-accent-red);
+  --color-accent-gold: var(--color-accent-gold);
+}
+
+.font-dm-medium { font-family: 'DM Sans', sans-serif; font-weight: 500; }
+.font-dm-bold { font-family: 'DM Sans', sans-serif; font-weight: 700; }
+
+/* ===== tiny “surprise” animations/utilities ===== */
+@keyframes floaty {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.floaty { animation: floaty 6s ease-in-out infinite; }
+
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+.shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,.03), rgba(255,255,255,.10), rgba(255,255,255,.03));
+  background-size: 200% 200%;
+  animation: shimmer 3.5s linear infinite;
+}

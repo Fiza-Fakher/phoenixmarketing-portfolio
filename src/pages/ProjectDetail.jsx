@@ -4,7 +4,7 @@ import Container from "../components/Container";
 import Button from "../components/Button";
 import CardProject from "../components/CardProject";
 import { projects } from "../constant";
-
+import { motion } from "framer-motion";
 function Pill({ children }) {
   return (
     <span className="rounded-full border border-line bg-surface px-3 py-1 text-xs font-bold text-text-muted">
@@ -40,7 +40,11 @@ export default function ProjectDetails() {
   const shot = project.gallery?.[activeShot];
 
   return (
-    <main>
+    <motion.main
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+    >
       <Container className="pt-8">
         <div className="text-sm text-text-muted">
           <Link className="hover:text-brand" to="/">Home</Link>
@@ -183,12 +187,18 @@ export default function ProjectDetails() {
           <h3 className="text-3xl sm:text-4xl font-bold text-text">Want similar results?</h3>
           <p className="mt-3 text-text-muted">Let’s discuss your project and create something amazing together</p>
           <div className="mt-8 flex justify-center">
-            <Button variant="light" href="#contact">Get a Quote</Button>
+           <Button
+  variant="light"
+  href="https://phoenixmarketingsolution.uk/contact"
+  target="_blank"
+>
+  Get a Quote
+</Button>
           </div>
         </div>
 
         <div id="contact" className="h-1" />
       </Container>
-    </main>
+    </motion.main>
   );
 }

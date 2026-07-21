@@ -3,7 +3,7 @@ import Container from "../components/Container";
 import Chip from "../components/Chip";
 import CardProject from "../components/CardProject";
 import { CATEGORIES, projects as allProjects } from "../constant/index";
-
+import { motion } from "framer-motion";
 export default function Projects() {
   const [category, setCategory] = useState("All");
   const [q, setQ] = useState("");
@@ -36,7 +36,11 @@ export default function Projects() {
   const pageItems = filtered.slice((page - 1) * pageSize, page * pageSize);
 
   return (
-    <main>
+    <motion.main
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+    >
       <section className="relative overflow-hidden border-b border-line bg-bg">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(244,124,32,.08),transparent_55%)]" />
         <Container className="relative py-18 sm:py-24">
@@ -147,6 +151,6 @@ export default function Projects() {
           </button>
         </div>
       </Container>
-    </main>
+    </motion.main>
   );
 }
